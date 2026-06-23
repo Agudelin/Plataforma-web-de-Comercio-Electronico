@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma web de comercio electronico</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- 🛒 CARRITO -->
+<div class="panel-carrito" id="panelCarrito">
+    <h2>🛒 Carrito</h2>
+
+    <ul id="lista-carrito"></ul>
+
+    <h3 id="total">Total: $0</h3>
+
+    <button id="btnPagar">Pagar</button>
+</div>
+
+<!-- HEADER -->
+<header>
+    <nav>
+        <div class="logo">Plataforma web de comercio electronico</div>
+
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#Catalogo">Catálogo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+        <div class="carrito-icono">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="contador" id="contador">0</span>
+        </div>
+    </nav>
+</header>
+
+<!-- 🌿 HERO CON PORTADA ANIMADA -->
+<section id="hero">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>Encuentra las mejores frutas</h1>
+        <p>Calidad premium al mejor precio</p>
+        <a href="#Catalogo" class="cta-button">Ver Catálogo</a>
+    </div>
+</section>
+
+<!-- 🛍️ CATÁLOGO -->
+<section id="Catalogo">
+    <h2>Catálogo</h2>
+
+    <div class="Catalogo-grid">
+
+        <div class="Catalogo-Card">
+            <img src="IMG4.JPG">
+            <h3>Combo Familiar</h3>
+            <p>$150000</p>
+            <a href="detalles.html" target="_blank" class="btn-detalles">Ver detalles</a>
+            <button class="agregar" data-nombre="Combo Familiar" data-precio="150000">
+                Agregar
+            </button>
+        </div>
+
+        <div class="Catalogo-Card">
+            <img src="IMG5.JPG">
+            <h3>Combo Premium</h3>
+            <p>$100000</p>
+            <a href="detalles2.html" target="_blank" class="btn-detalles">Ver detalles</a>
+            <button class="agregar" data-nombre="Combo Premium" data-precio="100000">
+                Agregar
+            </button>
+        </div>
+
+        <div class="Catalogo-Card">
+            <img src="IMG6.JPG">
+            <h3>Fresas Ricas</h3>
+            <p>$20000</p>
+            <a href="detalles3.html" target="_blank" class="btn-detalles">Ver detalles</a>
+            <button class="agregar" data-nombre="Fresas Ricas" data-precio="20000">
+                Agregar
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- 📩 CONTACTO -->
+<section id="contacto">
+    <h2>Contacto</h2>
+
+    <form action="https://formsubmit.co/wider109@gmail.com" method="POST">
+
+        <input type="text" name="nombre" placeholder="Nombre" required>
+
+        <input type="email" name="correo" placeholder="Correo" required>
+
+        <textarea name="mensaje" placeholder="Mensaje" required></textarea>
+
+        <button type="submit">Enviar</button>
+
+        <!-- Evita captcha -->
+        <input type="hidden" name="_captcha" value="false">
+
+    </form>
+</section>
+
+<footer>
+    <p>© AgroMarket</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+let contador = 0;
+let total = 0;
+
+const botones = document.querySelectorAll(".agregar");
+const contadorHTML = document.getElementById("contador");
+const lista = document.getElementById("lista-carrito");
+const totalHTML = document.getElementById("total");
+
+botones.forEach(btn => {
+    btn.addEventListener("click", () => {
+
+        contador++;
+        contadorHTML.textContent = contador;
+
+        const nombre = btn.dataset.nombre;
+        const precio = parseInt(btn.dataset.precio);
+
+        total += precio;
+        totalHTML.textContent = "Total: $" + total;
+
+        const item = document.createElement("li");
+        item.textContent = `${nombre} - $${precio}`;
+
+        lista.appendChild(item);
+    });
+});
+
+// 💳 BOTÓN PAGAR
+document.getElementById("btnPagar")
+.addEventListener("click", () => {
+
+    document.getElementById("panelCarrito").innerHTML = `
+        <h2>💳 Métodos de Pago</h2>
+
+        <div class="metodos">
+
+            <a class="metodo" href="https://nequi.com.co" target="_blank">
+                📱 Pagar con Nequi
+            </a>
+
+            <a class="metodo" href="https://www.bancolombia.com/personas" target="_blank">
+                💳 Pagar con Tarjeta
+            </a>
+
+            <a class="metodo" href="#">
+                💵 Pago en efectivo
+            </a>
+
+        </div>
+
+        <p><strong>Total:</strong> $${total}</p>
+
+        <br>
+        <button onclick="location.reload()">⬅ Volver al carrito</button>
+    `;
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Combo Familiar</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="detalle-container">
+
+    <h1>🍎 Combo Familiar</h1>
+
+    <img src="IMG4.JPG" class="img-producto">
+
+    <p>Combo perfecto para toda la familia con frutas frescas del mercado.</p>
+
+    <h3>Incluye:</h3>
+    <ul>
+        <li>Banano</li>
+        <li>Manzana</li>
+        <li>Naranja</li>
+        <li>Mango</li>
+    </ul>
+
+    <h2>💰 $150000</h2>
+
+    <button onclick="agregarCarrito('Combo Familiar',150000)">
+        Agregar al carrito
+    </button>
+
+    <a href="index.html">⬅ Volver</a>
+
+</div>
+
+<script>
+function agregarCarrito(nombre, precio) {
+    alert(nombre + " agregado al carrito");
+}
+</script>
+
+</body>
+</html>
